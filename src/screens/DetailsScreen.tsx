@@ -13,27 +13,52 @@ export function DetailsScreen({ onRsvp, toast }: { onRsvp: () => void; toast: (m
     <>
       <div
         className="absolute inset-0"
-        style={{ background: "linear-gradient(180deg, #0d8fe0 0%, #2aa7ee 45%, #8fd5f8 100%)" }}
+        style={{ background: "linear-gradient(180deg, #0068c9 0%, #017bd9 18%, #1faaf5 52%, #8fd5f8 100%)" }}
         aria-hidden
       />
       <div
         className="par"
         style={{
-          "--d": 0.45,
-          transform: "translate3d(calc(var(--px, 0) * var(--d, 0.45) * 1px), calc(var(--py, 0) * var(--d, 0.45) * 1px), 0) scale(1.03)",
+          "--d": 0.25,
+          transform: "translate3d(calc(var(--px, 0) * var(--d, 0.25) * 1px), calc(var(--py, 0) * var(--d, 0.25) * 1px), 0)",
         } as CSSProperties}
       >
         <img
           src={details}
           alt="Aarav and his puppy peek up from the grass under bunting and balloons"
-          className="absolute inset-x-0 bottom-0 h-auto w-full select-none"
+          className="absolute -bottom-[1%] left-1/2 h-auto w-[106%] max-w-none -translate-x-1/2 select-none"
           style={{
-            WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 18%, black 100%)",
-            maskImage: "linear-gradient(to bottom, transparent 0%, black 18%, black 100%)",
+            WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, transparent 10%, black 22%, black 100%)",
+            maskImage: "linear-gradient(to bottom, transparent 0%, transparent 10%, black 22%, black 100%)",
           }}
           draggable={false}
         />
       </div>
+
+      {/* crisp festive bunting garland at the top */}
+      <svg
+        viewBox="0 0 400 58"
+        preserveAspectRatio="xMidYMin slice"
+        className="pointer-events-none absolute inset-x-0 top-0 z-[1] w-full drop-shadow-[0_3px_4px_rgba(0,40,100,0.28)]"
+        aria-hidden
+      >
+        <path d="M-8 10 Q 200 42 408 10" fill="none" stroke="#fff3c4" strokeWidth="2.5" />
+        {[
+          { x: 18, y: 14, c: "#e8332a", rot: 6 },
+          { x: 66, y: 20, c: "#ffc933", rot: 4 },
+          { x: 118, y: 24, c: "#2e8cf6", rot: 2 },
+          { x: 172, y: 26, c: "#4caf50", rot: 0 },
+          { x: 228, y: 26, c: "#8e44ad", rot: -1 },
+          { x: 282, y: 24, c: "#ff7a22", rot: -3 },
+          { x: 334, y: 20, c: "#ffc933", rot: -5 },
+          { x: 382, y: 14, c: "#e8332a", rot: -7 },
+        ].map((f, i) => (
+          <g key={i} transform={`translate(${f.x},${f.y}) rotate(${f.rot})`}>
+            <polygon points="-24,0 24,0 0,38" fill={f.c} stroke="#fff9ec" strokeWidth="1.5" strokeLinejoin="round" />
+            <polygon points="-16,3 16,3 0,29" fill="none" stroke="rgba(255,255,255,0.45)" strokeWidth="1.2" strokeDasharray="3 2.5" />
+          </g>
+        ))}
+      </svg>
 
       <div className="par" style={{ "--d": 1.25 } as CSSProperties}>
         <div className="absolute inset-x-[5.5cqw] top-[6.4cqh] flex flex-col items-center gap-[1.8cqh]">
