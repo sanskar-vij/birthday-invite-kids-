@@ -11,11 +11,26 @@ const d = (v: number) => ({ "--d": `${v}s` } as CSSProperties);
 export function DetailsScreen({ onRsvp, toast }: { onRsvp: () => void; toast: (m: string) => void }) {
   return (
     <>
-      <div className="par par-bg" style={{ "--d": 0.6 } as CSSProperties}>
+      <div
+        className="absolute inset-0"
+        style={{ background: "linear-gradient(180deg, #0d8fe0 0%, #2aa7ee 45%, #8fd5f8 100%)" }}
+        aria-hidden
+      />
+      <div
+        className="par"
+        style={{
+          "--d": 0.45,
+          transform: "translate3d(calc(var(--px, 0) * var(--d, 0.45) * 1px), calc(var(--py, 0) * var(--d, 0.45) * 1px), 0) scale(1.03)",
+        } as CSSProperties}
+      >
         <img
           src={details}
           alt="Aarav and his puppy peek up from the grass under bunting and balloons"
-          className="absolute inset-0 h-full w-full object-cover object-[50%_94%]"
+          className="absolute inset-x-0 bottom-0 h-auto w-full select-none"
+          style={{
+            WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 18%, black 100%)",
+            maskImage: "linear-gradient(to bottom, transparent 0%, black 18%, black 100%)",
+          }}
           draggable={false}
         />
       </div>

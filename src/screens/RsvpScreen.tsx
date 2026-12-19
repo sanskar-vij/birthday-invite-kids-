@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { CSSProperties } from "react";
 import { CalendarPlus, Check, Minus, Plus, X } from "lucide-react";
-import rsvpBg from "../assets/scene-rsvp.jpg";
+import rsvpPoster from "../assets/scene-rsvp.jpg";
 import { WoodSign, WoodButton } from "../components/Wood";
 import { MapCard } from "../components/MapCard";
 import { PARTY, downloadIcs, loadRsvp, saveRsvp, type Rsvp } from "../lib/party";
@@ -55,11 +55,16 @@ export function RsvpScreen({ toast }: { toast: (m: string) => void }) {
   return (
     <>
       <div className="par par-bg" style={{ "--d": 0.6 } as CSSProperties}>
-        <img
-          src={rsvpBg}
-          alt="Aarav and his puppy look up at the sky from the garden path"
-          className="absolute inset-0 h-full w-full object-cover object-[50%_96%]"
-          draggable={false}
+        <video
+          src="/rsvp-bg.mp4"
+          poster={rsvpPoster}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-label="Aarav and his puppy look up at the sky as the puppy wags its tail"
+          className="absolute inset-0 h-full w-full select-none object-cover object-[50%_96%]"
         />
       </div>
 
